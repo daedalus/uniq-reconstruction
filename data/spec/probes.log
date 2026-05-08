@@ -1,0 +1,290 @@
+# uniq behavioral probes
+# Format: CMD | EXIT | STDOUT | STDERR
+# =====================================
+
+CMD: ./uniq_ref test_input.txt
+EXIT: 0
+STDOUT: hello
+world
+hello
+world
+STDERR: 
+---
+CMD: ./uniq_ref empty.txt
+EXIT: 0
+STDOUT: 
+STDERR: 
+---
+CMD: ./uniq_ref single.txt
+EXIT: 0
+STDOUT: single
+STDERR: 
+---
+CMD: ./uniq_ref all_same.txt
+EXIT: 0
+STDOUT: a
+STDERR: 
+---
+CMD: ./uniq_ref -c test2.txt
+EXIT: 0
+STDOUT:       1 a
+      1 b
+      1 a
+      1 b
+      1 c
+STDERR: 
+---
+CMD: ./uniq_ref -d test2.txt
+EXIT: 0
+STDOUT: 
+STDERR: 
+---
+CMD: ./uniq_ref -D test2.txt
+EXIT: 0
+STDOUT: 
+STDERR: 
+---
+CMD: ./uniq_ref -u test2.txt
+EXIT: 0
+STDOUT: a
+b
+a
+b
+c
+STDERR: 
+---
+CMD: ./uniq_ref -i case_test.txt
+EXIT: 0
+STDOUT: Hello
+world
+STDERR: 
+---
+CMD: ./uniq_ref -f 1 fields.txt
+EXIT: 0
+STDOUT: a b
+c d
+a b
+c d
+STDERR: 
+---
+CMD: ./uniq_ref -s 2 chars.txt
+EXIT: 0
+STDOUT: apple
+apply
+apple
+banana
+STDERR: 
+---
+CMD: ./uniq_ref -w 3 chars.txt
+EXIT: 0
+STDOUT: apple
+banana
+STDERR: 
+---
+CMD: printf 'a\nb\na\n' | ./uniq_ref
+EXIT: 0
+STDOUT: a
+b
+a
+STDERR: 
+---
+CMD: ./uniq_ref test2.txt outfile.txt
+EXIT: 0
+STDOUT: 
+STDERR: 
+---
+CMD: ./uniq_ref nonexistent.txt
+EXIT: 0
+STDOUT: 
+STDERR: uniq_ref: nonexistent.txt: No such file or directory
+---
+CMD: ./uniq_ref -x
+EXIT: 0
+STDERR: ./uniq_ref: invalid option -- 'x'
+Try './uniq_ref --help' for more information.
+---
+CMD: ./uniq_ref --group group_test.txt
+EXIT: 0
+STDOUT: a
+a
+
+b
+b
+b
+
+c
+
+a
+STDERR: 
+---
+CMD: ./uniq_ref --group=prepend group_test.txt
+EXIT: 0
+STDOUT: 
+a
+a
+
+b
+b
+b
+
+c
+
+a
+STDERR: 
+---
+CMD: ./uniq_ref --group=both group_test.txt
+EXIT: 0
+STDOUT: 
+a
+a
+
+b
+b
+b
+
+c
+
+a
+STDERR: 
+---
+CMD: ./uniq_ref --all-repeated group_test.txt
+EXIT: 0
+STDOUT: a
+a
+b
+b
+b
+STDERR: 
+---
+CMD: ./uniq_ref -c -d test2.txt
+EXIT: 0
+STDOUT: 
+STDERR: 
+---
+CMD: ./uniq_ref -c -u test2.txt
+EXIT: 0
+STDOUT:       1 a
+      1 b
+      1 a
+      1 b
+      1 c
+STDERR: 
+---
+CMD: ./uniq_ref unicode.txt (utf8)
+EXIT: 0
+STDOUT: café
+cafe
+STDERR: 
+---
+CMD: ./uniq_ref blank_lines.txt
+EXIT: 0
+STDOUT: 
+first
+
+second
+STDERR: 
+---
+CMD: ./uniq_ref -f 1 tabs.txt (tab separated)
+EXIT: 0
+STDOUT: a	1
+a	2
+b	1
+STDERR: 
+---
+CMD: ./uniq_ref -s 3 skipchars.txt
+EXIT: 0
+STDOUT: abc123
+abc456
+STDERR: 
+---
+CMD: ./uniq_ref -w 2 -s 1 skipchars.txt
+EXIT: 0
+STDOUT: abc123
+def123
+abc456
+STDERR: 
+---
+CMD: ./uniq_ref no_nl.txt (no trailing newline)
+EXIT: 0
+STDOUT: no_newline
+STDERR: 
+---
+CMD: ./uniq_ref longline.txt (1000 char line)
+EXIT: 0
+STDOUT lines: 1
+STDERR: 
+---
+CMD: ./uniq_ref -z zero_term.txt
+EXIT: 0
+STDERR: 
+---
+CMD: ./uniq_ref -i -c case_test.txt
+EXIT: 0
+STDOUT:       3 Hello
+      1 world
+---
+CMD: ./uniq_ref -i -d case_test.txt
+EXIT: 0
+STDOUT: Hello
+---
+CMD: ./uniq_ref -D --all-repeated=prepend
+EXIT: 0
+---
+CMD: ./uniq_ref -D --all-repeated=separate
+EXIT: 0
+---
+CMD: ./uniq_ref < /dev/null
+EXIT: 0
+STDOUT lines: 0
+---
+CMD: ./uniq_ref only_newlines.txt
+EXIT: 0
+---
+CMD: ./uniq_ref test2.txt readonly_out.txt (readonly)
+EXIT: 0
+STDERR: uniq_ref: readonly_out.txt: Permission denied
+---
+CMD: yes test | head -1000 | ./uniq_ref
+EXIT: 0
+STDOUT lines: 1
+---
+CMD: ./uniq_ref leading_spaces.txt
+EXIT: 0
+---
+CMD: ./uniq_ref trailing_spaces.txt
+EXIT: 0
+---
+CMD: ./uniq_ref -c --group
+EXIT: 0
+---
+CMD: ./uniq_ref -i mixed_case.txt
+EXIT: 0
+---
+CMD: ./uniq_ref numbers.txt (100 dup pairs)
+EXIT: 0
+STDOUT lines: 200
+---
+CMD: ./uniq_ref -f 0 -s 0
+EXIT: 0
+---
+CMD: ./uniq_ref -w 1 abab.txt
+EXIT: 0
+---
+CMD: ./uniq_ref --group --all-repeated
+EXIT: 0
+---
+CMD: ./uniq_ref < test2.txt (no args)
+EXIT: 0
+---
+CMD: ./uniq_ref single_nl.txt
+EXIT: 0
+---
+CMD: ./uniq_ref -c triple.txt
+EXIT: 0
+---
+CMD: ./uniq_ref -i -D case_test.txt
+EXIT: 0
+---
+CMD: ./uniq_ref -u -d (conflicting)
+EXIT: 0
+---

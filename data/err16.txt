@@ -1,0 +1,2 @@
+./uniq_ref: invalid option -- 'x'
+Try './uniq_ref --help' for more information.

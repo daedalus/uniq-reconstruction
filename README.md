@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project demonstrates the successful application of the **program-bench** skill (based on ProgramBench methodology, arXiv 2605.03546) to reverse engineer and reconstruct the `uniq` binary from GNU coreutils.
+This project demonstrates the successful application of the [**program-bench** skill](https://github.com/daedalus/skills/blob/master/skills/program-bench/SKILL.md) (based on ProgramBench methodology, arXiv 2605.03546) to reverse engineer and reconstruct the `uniq` binary from GNU coreutils.
 
 The program-bench skill enables behavioral reconstruction of compiled executables through systematic probing, test generation, and iterative implementation—without access to source code.
 
